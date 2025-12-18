@@ -4,7 +4,7 @@ import { serverUrl } from "../App";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { ClipLoader } from "react-spinners";
-import ExploreCourses from "../components/ExploreCourses";
+
 
 function ForgetPassword() {
   const [step, setStep] = useState(1);

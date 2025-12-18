@@ -1,10 +1,10 @@
-import { useEffect } from "react";
 import axios from "axios";
+import { useEffect } from "react";
 import { useDispatch } from "react-redux";
+import { setUserData, clearUser } from "../redux/userSlice";
 import { serverUrl } from "../App";
-import { setUserData } from "../redux/userSlice";
 
-function getCurrentUser() {
+const getCurrentUser = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -15,13 +15,13 @@ function getCurrentUser() {
           { withCredentials: true }
         );
         dispatch(setUserData(res.data));
-      } catch (err) {
-        dispatch(setUserData(null));
+      } catch (error) {
+        dispatch(clearUser());
       }
     };
 
-    fetchUser(); 
+    fetchUser();
   }, [dispatch]);
-}
+};
 
 export default getCurrentUser;
