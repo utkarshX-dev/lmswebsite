@@ -9,6 +9,7 @@ import {
   FaRobot,
 } from "react-icons/fa";
 import { SiViaplay } from "react-icons/si";
+import { useNavigate } from "react-router-dom";
 
 const courses = [
   { title: "Web Development", icon: TbDeviceDesktopAnalytics, bg: "#fbd9fb" },
@@ -22,6 +23,7 @@ const courses = [
 ];
 
 function ExploreCourses() {
+  const navigate = useNavigate();
   return (
     <div className="w-full min-h-[50vh] flex flex-col lg:flex-row items-center justify-center gap-8 px-[30px]">
 
@@ -42,7 +44,10 @@ function ExploreCourses() {
           Industry focused courses designed to build real skills and practical knowledge.
         </p>
 
-        <button className="px-[20px] py-[10px] bg-black text-white rounded-[10px] text-[18px] flex items-center gap-2 mt-[30px] w-fit hover:opacity-90 transition">
+        <button className="px-[20px] py-[10px] bg-black text-white rounded-[10px] text-[18px] flex items-center gap-2 mt-[30px] w-fit hover:opacity-90 transition hover:bg-gray-900
+    hover:scale-[1.04]
+    hover:shadow-lg hover:shadow-black/30
+    active:scale-[0.98]" onClick={()=>navigate('/all-courses')}>
           Explore Courses
           <SiViaplay className="w-[22px] h-[22px]" />
         </button>

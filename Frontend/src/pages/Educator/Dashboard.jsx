@@ -36,7 +36,7 @@ function Dashboard() {
               className="inline-block px-5 py-2 rounded bg-black text-white active:bg-[#4b4b4b] cursor-pointer transition text-sm font-medium mt-2"
               onClick={() => navigate("/courses")}
             >
-              Create a new course
+              Edit or Create Courses
             </h1>
           </div>
         </div>

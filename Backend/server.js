@@ -7,6 +7,7 @@ import connectDB from "./config/connectDB.js";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/authRoute.js";
 import userRouter from "./routes/userRoute.js";
+import courseRouter from "./routes/courseRoutes.js";
 
 const PORT = process.env.PORT;
 const app = express();
@@ -18,6 +19,7 @@ app.use(cors({
 }));
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
+app.use('/api/course', courseRouter);
 
 app.get("/", (req, res) => {
   console.log("get route");

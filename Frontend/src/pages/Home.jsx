@@ -5,8 +5,11 @@ import ai from "../assets/ai.png";
 import ai1 from "../assets/SearchAi.png";
 import Logos from "../components/Logos";
 import ExploreCourses from "../components/ExploreCourses";
+import CardPage from "../components/CardPage";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate = useNavigate();
   return (
     <div className="text-2xl">
       <div className="w-full overflow-hidden">
@@ -40,7 +43,7 @@ function Home() {
                 flex gap-2 cursor-pointer
                 transition-transform duration-300 ease-in-out
                 hover:scale-105
-              "
+              " onClick={()=>navigate('/all-courses')}
             >
               View All Courses
               <FaLaptop className="w-[30px] h-[30px] lg:fill-white fill-black" />
@@ -76,6 +79,7 @@ function Home() {
         </div>
       <Logos/> 
       <ExploreCourses/>
+      <CardPage/>
       </div>
     </div>
   );

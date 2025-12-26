@@ -5,6 +5,7 @@ import axios from "axios";
 import { IoPersonCircle } from "react-icons/io5";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { GiCrossMark } from "react-icons/gi";
+import ConfirmModal from "./ConfirmModal";
 import { toast } from "react-toastify";
 
 import logo from "/logo.jpg";
@@ -18,7 +19,7 @@ function Navbar() {
 
   const [showMenu, setShowMenu] = useState(false); // desktop profile dropdown
   const [showHam, setShowHam] = useState(false); // mobile menu
-
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const handleLogout = async () => {
     try {
       const result = await axios.get(`${serverUrl}/auth/logout`, {
@@ -33,6 +34,8 @@ function Navbar() {
     } catch (error) {
       toast.error(error.response?.data?.message || "Internal Server Error");
       console.log(error);
+    } finally {
+      setShowLogoutModal(false);
     }
   };
 
@@ -144,7 +147,7 @@ function Navbar() {
           ) : (
             <span
               className="py-[10px] border-2 border-white text-white rounded-[10px] text-[18px] font-light cursor-pointer bg-red-700 px-[20px]"
-              onClick={handleLogout}
+              onClick={() => setShowLogoutModal(true)}
             >
               Logout
             </span>
@@ -226,12 +229,20 @@ function Navbar() {
           ) : (
             <span
               className="py-[10px] px-[30px] border-2 border-white text-white rounded-[10px] text-[18px] font-light cursor-pointer bg-red-700"
-              onClick={handleLogout}
+              onClick={() => setShowLogoutModal(true)}
             >
               Logout
             </span>
           )}
         </div>
+        <ConfirmModal
+          open={showLogoutModal}
+          title="Logout"
+          description="Are you sure you want to logout?"
+          confirmText="Logout"
+          onClose={() => setShowLogoutModal(false)}
+          onConfirm={handleLogout}
+        />
       </div>
     </div>
   );

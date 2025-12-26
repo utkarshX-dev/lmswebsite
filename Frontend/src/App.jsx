@@ -5,7 +5,9 @@ import { useSelector } from "react-redux";
 
 import getCurrentUser from "./hooks/getCurrentUser";
 import AppLoader from "./components/AppLoader";
-
+import getCreatorCourse from "./hooks/getCreatorCourse";
+import getPublishedCourse from "./hooks/getPublishedCourse.js";
+import AllCourses from "./pages/AllCourses.jsx";
 
 const Home = lazy(() => import("./pages/Home"));
 const Login = lazy(() => import("./pages/Login"));
@@ -16,11 +18,18 @@ const EditProfile = lazy(() => import("./pages/EditProfile"));
 const Dashboard = lazy(() => import("./pages/Educator/Dashboard"));
 const Courses = lazy(() => import("./pages/Educator/Courses"));
 const CreateCourse = lazy(() => import("./pages/Educator/CreateCourse"));
+const EditCourse =  lazy(() => import("./pages/Educator/EditCourses.jsx"));
+const CreateLecture =  lazy(() => import("./pages/Educator/CreateLecture.jsx"));
+const EditLecture =  lazy(() => import("./pages/Educator/EditLecture.jsx"));
+const NotFound = lazy(() => import("./components/NotFound.jsx"));
+import ViewCourse from "./pages/ViewCourse.jsx";
 
 export const serverUrl = "http://localhost:8080/api";
 
 function App() {
   getCurrentUser();
+  getCreatorCourse();
+  getPublishedCourse();
 
   const { userData, loading } = useSelector(state => state.user);
 
@@ -75,6 +84,43 @@ function App() {
                 : <Navigate to="/signup" />
             }
           />
+           <Route
+            path="/edit-course/:courseId"
+            element={
+              userData?.role === "educator"
+                ? <EditCourse />
+                : <Navigate to="/signup" />
+            }
+          />
+           <Route
+            path="/all-courses"
+            element={
+              <AllCourses/>
+            }
+          />
+          <Route
+            path="/create-lecture/:courseId"
+            element={
+              userData?.role === "educator"
+                ? <CreateLecture />
+                : <Navigate to="/signup" />
+            }
+          />
+
+          <Route
+            path="/edit-lecture/:courseId/:lectureId"
+            element={
+              userData?.role === "educator"
+                ? <EditLecture />
+                : <Navigate to="/signup" />
+            }
+          />
+          <Route path="/view-course/:courseId"  element={
+              userData?.role === "educator" || userData?.role === "student"
+                ? <ViewCourse />
+                : <Navigate to="/signup" />
+            } />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </>
