@@ -3,6 +3,7 @@ import { createCourse, getCreatorCourses, getPublishedCourses, removeCourse, edi
 import {createLecture, getLectures, editLecture, removeLecture, getCreator, getCoursesByCreator} from '../controller/courseController.js';
 import isAuth from '../middlewares/isAuth.js';
 import upload from '../middlewares/multer.js';
+import { searchWithAi } from '../controller/searchController.js';
 
 const courseRouter = express.Router();
 
@@ -23,4 +24,7 @@ courseRouter.delete("/removeLecture/:lectureId", isAuth, removeLecture);
 //creator routes
 courseRouter.get("/creator/:userId", getCreator);
 courseRouter.get("/creator/:userId/courses", getCoursesByCreator);
+
+//search with ai
+courseRouter.post("/search", searchWithAi);
 export default courseRouter;

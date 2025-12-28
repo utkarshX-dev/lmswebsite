@@ -11,6 +11,7 @@ import { useDispatch } from "react-redux";
 import { setUserData } from "../redux/userSlice";
 import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../../utils/firebase.js";
+import { FaArrowLeft } from "react-icons/fa";
 function Signup() {
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
@@ -80,6 +81,10 @@ function Signup() {
 
   return (
     <div className="bg-[#dddbdb] w-[100vw] h-[100vh] flex items-center justify-center">
+       <FaArrowLeft
+      onClick={() => navigate("/")}
+      className="absolute top-6 left-6 text-2xl cursor-pointer text-black hover:opacity-70 transition"
+    />
       <form className="w-[90%] md:w-200 h-150 bg-[white] shadow-xl rounded-2xl flex">
         <div
           className="md:w-[50%] w-[100%] h-[100%] flex flex-col

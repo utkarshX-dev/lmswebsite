@@ -48,7 +48,7 @@ function Navbar() {
   const handleNavigateCourses = () => {
     setShowMenu(false);
     setShowHam(false);
-    navigate("/courses");
+    navigate("/my-enrolled-courses");
   };
 
   const handleNavigateDashboard = () => {

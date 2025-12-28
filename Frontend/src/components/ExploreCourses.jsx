@@ -24,50 +24,49 @@ const courses = [
 
 function ExploreCourses() {
   const navigate = useNavigate();
+
   return (
-    <div className="w-full min-h-[50vh] flex flex-col lg:flex-row items-center justify-center gap-8 px-[30px]">
-
+    <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-10 px-4 md:px-8 py-12">
+      
       {/* Left Section */}
-      <div
-        className="
-          w-full lg:w-[350px] h-[400px]
-          flex flex-col justify-center gap-3
-          px-[20px] md:px-[40px]
-          text-center lg:text-left
-          items-center lg:items-start
-        "
-      >
-        <span className="text-[35px] font-semibold">Start</span>
-        <span className="text-[35px] font-semibold">Learning</span>
+      <div className="w-full lg:w-[350px] flex flex-col gap-4 text-center lg:text-left items-center lg:items-start">
+        <h2 className="text-[36px] font-semibold leading-tight">
+          Start <br /> Learning
+        </h2>
 
-        <p className="text-[17px] text-gray-600">
-          Industry focused courses designed to build real skills and practical knowledge.
+        <p className="text-[16px] text-gray-600">
+          Industry focused courses designed to build real skills and practical
+          knowledge.
         </p>
 
-        <button className="px-[20px] py-[10px] bg-black text-white rounded-[10px] text-[18px] flex items-center gap-2 mt-[30px] w-fit hover:opacity-90 transition hover:bg-gray-900
-    hover:scale-[1.04]
-    hover:shadow-lg hover:shadow-black/30
-    active:scale-[0.98]" onClick={()=>navigate('/all-courses')}>
+        <button
+          onClick={() => navigate("/all-courses")}
+          className="
+            px-5 py-3 bg-black text-white rounded-xl
+            text-[17px] flex items-center gap-2 mt-4
+            hover:bg-gray-900 hover:scale-105
+            transition active:scale-95
+          "
+        >
           Explore Courses
-          <SiViaplay className="w-[22px] h-[22px]" />
+          <SiViaplay className="w-5 h-5" />
         </button>
       </div>
 
       {/* Courses Grid */}
-      <div className="w-[720px] max-w-full grid grid-cols-2 lg:grid-cols-3 gap-[40px]">
-
+      <div className="w-full max-w-[720px] grid grid-cols-2 sm:grid-cols-3 gap-6">
         {courses.map((course, index) => {
           const Icon = course.icon;
           return (
             <div
               key={index}
-              className="w-[100px] h-[130px] text-[13px] font-light flex flex-col gap-3 text-center justify-self-center cursor-pointer"
+              className="w-[90px] sm:w-[100px] h-[120px] text-[12px] flex flex-col gap-2 text-center justify-self-center cursor-pointer"
             >
               <div
-                className="w-[100px] h-[90px] rounded-lg flex items-center justify-center hover:shadow-md transition"
+                className="w-full h-[90px] rounded-lg flex items-center justify-center hover:shadow-md transition"
                 style={{ backgroundColor: course.bg }}
               >
-                <Icon className="w-[55px] h-[55px] text-[#6d6c6c]" />
+                <Icon className="w-[50px] h-[50px] text-gray-600" />
               </div>
               {course.title}
             </div>
@@ -75,14 +74,13 @@ function ExploreCourses() {
         })}
 
         {/* Much More */}
-        <div className="w-[100px] h-[130px] text-[13px] font-medium flex flex-col gap-3 text-center justify-self-center cursor-pointer">
-          <div className="w-[100px] h-[90px] rounded-lg flex items-center justify-center bg-black text-white hover:opacity-90 transition">
-            <span className="text-[16px] leading-tight">
+        <div className="w-[90px] sm:w-[100px] h-[120px] text-[13px] font-medium flex flex-col gap-2 text-center justify-self-center cursor-pointer">
+          <div className="w-full h-[90px] rounded-lg flex items-center justify-center bg-black text-white hover:opacity-90 transition">
+            <span>
               + Much <br /> More
             </span>
           </div>
         </div>
-
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import AppLoader from "./components/AppLoader";
 import getCreatorCourse from "./hooks/getCreatorCourse";
 import getPublishedCourse from "./hooks/getPublishedCourse.js";
 import AllCourses from "./pages/AllCourses.jsx";
+import getAllReviews from "./hooks/getAllReviews.js";
 
 const Home = lazy(() => import("./pages/Home"));
 const Login = lazy(() => import("./pages/Login"));
@@ -22,14 +23,17 @@ const EditCourse =  lazy(() => import("./pages/Educator/EditCourses.jsx"));
 const CreateLecture =  lazy(() => import("./pages/Educator/CreateLecture.jsx"));
 const EditLecture =  lazy(() => import("./pages/Educator/EditLecture.jsx"));
 const NotFound = lazy(() => import("./components/NotFound.jsx"));
-import ViewCourse from "./pages/ViewCourse.jsx";
-
-export const serverUrl = "http://localhost:8080/api";
+const ViewCourse = lazy(() => import("./pages/ViewCourse.jsx"));
+const ViewLecture = lazy(() => import("./pages/ViewLecture.jsx"));
+const MyEnrolledCourses = lazy(() => import("./pages/MyEnrolledCourses.jsx"));
+const SearchWithAi = lazy(() => import("./pages/SearchWithAi.jsx"));
+export const serverUrl = import.meta.env.VITE_SERVER_URL;
 
 function App() {
   getCurrentUser();
   getCreatorCourse();
   getPublishedCourse();
+  getAllReviews();
 
   const { userData, loading } = useSelector(state => state.user);
 
@@ -116,8 +120,23 @@ function App() {
             }
           />
           <Route path="/view-course/:courseId"  element={
-              userData?.role === "educator" || userData?.role === "student"
+              userData
                 ? <ViewCourse />
+                : <Navigate to="/signup" />
+            } />
+             <Route path="/view-lecture/:courseId"  element={
+              userData
+                ? <ViewLecture />
+                : <Navigate to="/signup" />
+            } />
+            <Route path="/my-enrolled-courses"  element={
+              userData
+                ? <MyEnrolledCourses />
+                : <Navigate to="/signup" />
+            } />
+            <Route path="/search-with-ai"  element={
+              userData
+                ? <SearchWithAi />
                 : <Navigate to="/signup" />
             } />
           <Route path="*" element={<NotFound />} />

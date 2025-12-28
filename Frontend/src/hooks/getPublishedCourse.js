@@ -14,7 +14,6 @@ const getPublishedCourse = () => {
           { withCredentials: true }
         );
         dispatch(setCourseData(result.data));
-        console.log(result.data);
       } catch (error) {
         console.log("Fetch published courses error:", error);
       }

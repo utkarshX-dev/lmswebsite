@@ -7,6 +7,9 @@ import Logos from "../components/Logos";
 import ExploreCourses from "../components/ExploreCourses";
 import CardPage from "../components/CardPage";
 import { useNavigate } from "react-router-dom";
+import Footer from "../components/Footer";
+import AboutPage from "../components/About";
+import ReviewPage from "../components/ReviewPage";
 
 function Home() {
   const navigate = useNavigate();
@@ -60,8 +63,8 @@ function Home() {
                 flex gap-2 cursor-pointer items-center justify-center
                 transition-transform duration-300 ease-in-out
                 hover:scale-105
-              "
-            >
+              " onClick={()=>navigate('/search-with-ai')}>
+            
               Search with AI
               <img
                 src={ai}
@@ -80,6 +83,9 @@ function Home() {
       <Logos/> 
       <ExploreCourses/>
       <CardPage/>
+      <ReviewPage/>
+      <AboutPage/>
+      <Footer/>
       </div>
     </div>
   );

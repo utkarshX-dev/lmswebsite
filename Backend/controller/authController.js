@@ -144,25 +144,17 @@ export const resetPassword = async (req, res) => {
 
 export const googleAuth = async (req, res) => {
   try {
-    const { name, email, role } = req.body;
+    const { name, email } = req.body;
 
     let user = await User.findOne({ email });
     if (!user) {
-      if (!role) {
-        return res.status(400).json({
-          message: "Role is required for first-time Google signup",
-        });
-      }
-
       user = await User.create({
         name,
         email,
-        role,
+        role: "student",
       });
     }
 
-    // EXISTING USER → LOGIN ONLY
-    // role is ignored completely here
 
     const token = await genToken(user._id);
     res.cookie("token", token, {
