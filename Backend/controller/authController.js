@@ -72,7 +72,11 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
-    await res.clearCookie("token");
+    await res.clearCookie("token", {
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+    });
     res.status(200).json({ message: "Logout Successfully" });
   } catch (error) {
     return res.status(500).json({ message: `Logout Error: ${error.message}` });
@@ -156,11 +160,11 @@ export const googleAuth = async (req, res) => {
       });
     }
 
-
     const token = await genToken(user._id);
     res.cookie("token", token, {
       httpOnly: true,
-      sameSite: "Strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
