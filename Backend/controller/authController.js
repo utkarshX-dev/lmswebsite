@@ -32,8 +32,9 @@ export const signup = async (req, res) => {
     const token = await genToken(newUser._id);
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false, // true in production
-      sameSite: "Strict", // "None" in production with secure:true
+      // secure: false, // true in production
+      secure: true,
+      sameSite: "none", // "None" in production with secure:true
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
     console.log(token);
@@ -58,8 +59,8 @@ export const login = async (req, res) => {
     const token = await genToken(existingUser._id);
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false, // true in production
-      sameSite: "Strict", // "None" in production with secure:true
+      secure: true, // true in production
+      sameSite: "none", // "None" in production with secure:true
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
     const { password: _, ...userData } = existingUser.toObject();
