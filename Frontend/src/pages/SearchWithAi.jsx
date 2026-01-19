@@ -107,7 +107,7 @@ function SearchWithAi() {
         <div className="min-h-screen bg-gradient-to-br from-black to-gray-900 text-white px-4 py-16">
             <div className="bg-white shadow-xl rounded-3xl p-6 sm:p-8 w-full max-w-2xl mx-auto text-center relative">
                 <button
-                    onClick={() => navigate(-1)}
+                    onClick={() => navigate("/dashboard")}
                     className="absolute top-4 left-4 p-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300"
                 >
                     <FaArrowLeft />

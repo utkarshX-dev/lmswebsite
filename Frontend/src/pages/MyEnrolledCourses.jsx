@@ -6,7 +6,6 @@ import Card from "../components/Card";
 function MyEnrolledCourses() {
   const { userData } = useSelector((state) => state.user);
   const navigate = useNavigate();
-
   return (
     <div className="min-h-screen w-full bg-gray-50 px-4 py-9 relative">
       {/* Back Button */}

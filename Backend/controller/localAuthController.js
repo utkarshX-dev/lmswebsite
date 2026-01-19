@@ -8,7 +8,7 @@ export const signup = async (req, res) => {
     const { name, email, password, role } = req.body;
     let existingUser = await User.findOne({ email });
     if (existingUser) {
-      return res.status(400).json({ message: "User already exists" });
+      return res.status(400).json({ message: "User already exists" }).populate("enrolledCourses");
     }
     if (!validator.isEmail(email)) {
       return res
@@ -48,7 +48,7 @@ export const signup = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    let existingUser = await User.findOne({ email });
+    let existingUser = await User.findOne({ email }).populate("enrolledCourses");
     if (!existingUser) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -151,7 +151,7 @@ export const googleAuth = async (req, res) => {
   try {
     const { name, email } = req.body;
 
-    let user = await User.findOne({ email });
+    let user = await User.findOne({ email }).populate("enrolledCourses");
     if (!user) {
       user = await User.create({
         name,

@@ -50,7 +50,7 @@ function EditLecture() {
 
             dispatch(setLectureData(updatedLectures));
             toast.success("Lecture updated successfully");
-            navigate(-1);
+            navigate("/dashboard");
         } catch {
             toast.error("Failed to update lecture");
         } finally {
@@ -69,7 +69,7 @@ function EditLecture() {
 
             toast.success("Lecture deleted successfully");
 
-            navigate(-1);
+            navigate("/dashboard");
 
             setTimeout(() => {
                 dispatch(
@@ -100,7 +100,7 @@ function EditLecture() {
                 <div className="flex items-center gap-4">
                     <FaArrowLeft
                         className="cursor-pointer text-gray-600"
-                        onClick={() => navigate(-1)}
+                        onClick={() => navigate("/dashboard")}
                     />
                     <h2 className="text-xl font-semibold">Edit Lecture</h2>
                 </div>

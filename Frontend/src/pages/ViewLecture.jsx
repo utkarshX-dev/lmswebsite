@@ -134,7 +134,7 @@ function ViewLecture() {
               </p>
 
               <button
-                onClick={() => navigate(-1)}
+                onClick={() => navigate("/dashboard")}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
               >
                 Back to Courses
@@ -173,7 +173,7 @@ function ViewLecture() {
 
               <div className="text-center">
                 <button
-                  onClick={() => navigate(-1)}
+                  onClick={() => navigate("/dashboard")}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
                 >
                   Back to Courses

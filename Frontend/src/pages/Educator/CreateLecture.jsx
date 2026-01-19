@@ -72,7 +72,7 @@ function CreateLecture() {
                 {/* Form */}
                 <input type="text" placeholder="Enter your lecture title" className="w-full border border-gray-400 rounded-md p-3 text-sm focus:outline-none focus:ring-2 focus:ring-black mb-4" onChange={(e) => setLectureTitle(e.target.value)} value={lectureTitle}/>
                <div className="flex gap-4 mb-6">
-                    <button className="flex items-center gap-2 px-4 py-2 rounded-md bg-gray-200 hover:bg-gray-300 text-sm font-medium" onClick={()=> navigate(-1)}>
+                    <button className="flex items-center gap-2 px-4 py-2 rounded-md bg-gray-200 hover:bg-gray-300 text-sm font-medium" onClick={()=> navigate("/dashboard")}>
                         <FaArrowLeft /> Back to Course
                     </button>
                     <button className="px-4 py-2 rounded-md bg-black text-white hover:bg-gray-800 text-sm font-medium transition" onClick={handleCreateLecture} disabled={loading}>

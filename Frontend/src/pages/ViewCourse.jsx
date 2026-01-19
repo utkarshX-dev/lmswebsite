@@ -52,17 +52,17 @@ function ViewCourse() {
   const { reviewData } = useSelector((state) => state.review);
   const [isEnrolled, setIsEnrolled] = useState(false);
 
-  // 1. Robust Enrollment Check
- useEffect(() => {
-  if (!selectedCourse || !userData?.userData?._id) return;
+  // Robust Enrollment Check
+  useEffect(() => {
+    if (!selectedCourse || !userData?.userData?._id) return;
 
-  const enrolled =
-    selectedCourse.enrolledStudents?.some(
-      (id) => getSafeId(id) === getSafeId(userData.userData._id)
-    ) || userData.userData._id === selectedCourse.creator;
+    const enrolled =
+      selectedCourse.enrolledStudents?.some(
+        (id) => getSafeId(id) === getSafeId(userData.userData._id)
+      ) || userData.userData._id === selectedCourse.creator;
 
-  setIsEnrolled(enrolled);
-}, [selectedCourse, userData]);
+    setIsEnrolled(enrolled);
+  }, [selectedCourse, userData]);
 
   const handleShareCourse = async () => {
     const shareUrl = `${window.location.origin}/view-course/${selectedCourse._id}`;
@@ -175,19 +175,38 @@ function ViewCourse() {
 
             toast.success("Enrollment successful!");
 
-            // 2. FORCE UPDATE UI IMMEDIATELY
+            // Immediate UI update
             setIsEnrolled(true);
 
-            // 3. Update Redux in Background
+            // Update user data in Redux
             const userRes = await axios.get(
               `${serverUrl}/user/getcurrentuser`,
               { withCredentials: true }
             );
             dispatch(setUserData(userRes.data));
 
+            // 🔥 FIX: Update selectedCourse with fresh enrollment data
+            // Option 1: Fetch updated course from server (recommended)
+            try {
+              const courseRes = await axios.get(
+                `${serverUrl}/course/${courseId}`,
+                { withCredentials: true }
+              );
+              dispatch(setSelectedCourse(courseRes.data));
+            } catch (err) {
+              // Option 2: Update Redux directly if fetch fails
+              console.warn("Could not fetch updated course, updating locally:", err);
+              dispatch(setSelectedCourse({
+                ...selectedCourse,
+                enrolledStudents: [...selectedCourse.enrolledStudents, userId]
+              }));
+            }
+
           } catch (error) {
             toast.error("Payment verification failed.");
             console.error(error);
+            // Revert UI on failure
+            setIsEnrolled(false);
           }
         },
       };
@@ -286,13 +305,10 @@ function ViewCourse() {
                   {courseReviews.length === 1 ? "Review" : "Reviews"})
                 </span>
               </div>
-
-
             </div>
 
             <div className="flex gap-4 items-center">
               <div className="flex gap-4 items-center">
-                {/* 4. Check for isEnrolled OR Creator */}
                 {isEnrolled || userData.userData?._id === selectedCourse?.creator ? (
                   <button
                     className="group flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold px-7 py-3 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
@@ -323,8 +339,6 @@ function ViewCourse() {
           </div>
         </div>
 
-        {/* ... Rest of your component (Description, Curriculum, Reviews) ... */}
-        {/* (Keeping the rest the same as your provided code) */}
         <div>
           <h2 className="text-xl font-semibold mb-2">About this course</h2>
           <p className="text-gray-700">{selectedCourse.description}</p>
